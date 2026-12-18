@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: Campus Eats
+    type: file
+    options:
+      path: /etc/food-dashboards

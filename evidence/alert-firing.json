@@ -1,0 +1,59 @@
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "Food API",
+        "file": "Campus Eats",
+        "folderUid": "bg7mqej29tekgf",
+        "rules": [
+          {
+            "state": "firing",
+            "name": "Food API p95 above 1 second for 2 minutes",
+            "query": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))) * (sum(rate(http_server_requests_seconds_count{uri=~\"/api/.*\"}[5m])) >= bool 0.1)",
+            "duration": 120,
+            "annotations": {
+              "summary": "Check Spring Boot and MySQL latency for Campus Eats."
+            },
+            "activeAt": "2026-12-18T09:00:30Z",
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Food API p95 above 1 second for 2 minutes",
+                  "grafana_folder": "Campus Eats"
+                },
+                "annotations": {
+                  "summary": "Check Spring Boot and MySQL latency for Campus Eats."
+                },
+                "state": "Alerting",
+                "activeAt": "2026-12-18T09:00:30Z",
+                "value": "1e+00"
+              }
+            ],
+            "totals": {
+              "alerting": 1
+            },
+            "totalsFiltered": {
+              "alerting": 1
+            },
+            "uid": "food-p95",
+            "folderUid": "bg7mqej29tekgf",
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-18T09:00:40Z",
+            "evaluationTime": 0.007194828
+          }
+        ],
+        "totals": {
+          "firing": 1
+        },
+        "interval": 10,
+        "lastEvaluation": "2026-12-18T09:00:40Z",
+        "evaluationTime": 0.007194828
+      }
+    ],
+    "totals": {
+      "firing": 1
+    }
+  }
+}

@@ -1,3 +1,4 @@
 body{margin:0;background:#fff7ed;color:#292524;font:16px system-ui}main{max-width:900px;margin:32px auto;padding:24px}
 header{background:#9a3412;color:white;padding:24px;border-radius:16px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:24px}
 article{background:white;padding:20px;border-radius:12px;border:1px solid #fed7aa}button{display:block;margin-top:16px;background:#ea580c;color:white;border:0;padding:10px;border-radius:8px}
+button{cursor:pointer;background:#b83b0a;font-weight:600;padding:12px 16px}button:hover{background:#852c09}main>p{overflow-wrap:anywhere;color:#126240;font-weight:600}

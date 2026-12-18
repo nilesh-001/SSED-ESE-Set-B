@@ -1,0 +1,18 @@
+{
+  "query": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))",
+  "result": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1797584373.515,
+            "0.003764"
+          ]
+        }
+      ]
+    }
+  }
+}

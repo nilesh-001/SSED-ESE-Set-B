@@ -1,0 +1,86 @@
+{
+  "id": 1,
+  "uid": "food-p95",
+  "orgID": 1,
+  "folderUID": "bg7mqej29tekgf",
+  "ruleGroup": "Food API",
+  "title": "Food API p95 above 1 second for 2 minutes",
+  "condition": "B",
+  "data": [
+    {
+      "refId": "A",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+      },
+      "datasourceUid": "food-prom",
+      "model": {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "food-prom"
+        },
+        "expr": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))) * (sum(rate(http_server_requests_seconds_count{uri=~\"/api/.*\"}[5m])) >= bool 0.1)",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "range": false,
+        "refId": "A"
+      }
+    },
+    {
+      "refId": "B",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 0,
+        "to": 0
+      },
+      "datasourceUid": "__expr__",
+      "model": {
+        "conditions": [
+          {
+            "evaluator": {
+              "params": [
+                1
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "and"
+            },
+            "query": {
+              "params": [
+                "B"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          }
+        ],
+        "datasource": {
+          "type": "__expr__",
+          "uid": "__expr__"
+        },
+        "expression": "A",
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "B",
+        "type": "threshold"
+      }
+    }
+  ],
+  "updated": "2026-12-18T08:57:43Z",
+  "noDataState": "OK",
+  "execErrState": "Error",
+  "for": "2m",
+  "annotations": {
+    "summary": "Check Spring Boot and MySQL latency for Campus Eats."
+  },
+  "provenance": "file",
+  "isPaused": false,
+  "notification_settings": null,
+  "record": null
+}

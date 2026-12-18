@@ -1,0 +1,53 @@
+Fri Dec 18 08:54:33 UTC 2026
+REPOSITORY     TAG       IMAGE ID       CREATED          SIZE
+setb/backend   1.0       146f91b00917   10 minutes ago   219MB
+REPOSITORY      TAG       IMAGE ID       CREATED         SIZE
+setb/frontend   1.0       296d8801aa9c   3 minutes ago   48.1MB
+NAME          DATA   AGE
+food-config   3      5m44s
+NAME         TYPE     DATA   AGE
+mysql-auth   Opaque   3      5m45s
+    Limits:
+      cpu:     1
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/health delay=0s timeout=3s period=15s #success=1 #failure=3
+    Readiness:  http-get http://:8080/health delay=0s timeout=3s period=5s #success=1 #failure=3
+    Startup:    http-get http://:8080/health delay=0s timeout=1s period=5s #success=1 #failure=40
+    Environment Variables from:
+      food-config  ConfigMap  Optional: false
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-dbf8d479f-hp8dr     1/1     Running   0          2m34s
+pod/frontend-7b8f57f58f-wd7h7   1/1     Running   0          2m13s
+pod/mysql-78d95cd949-m2wvx      1/1     Running   0          3m2s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.43.182.18    <none>        8080/TCP       2m34s
+service/frontend   NodePort    10.43.226.223   <none>        80:30080/TCP   2m13s
+service/mysql      ClusterIP   10.43.51.127    <none>        3306/TCP       5m45s
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-e88c5fd8-17fe-4274-9655-e472d1aa8597   1Gi        RWO            local-path     <unset>                 5m45s
+FOOD-50b0bcea-94c5-4731-9edb-a9f05728f96c	[{"id": 1, "name": "Margherita Pizza", "price": 249}]	2026-12-18 08:54:33
+deployment.apps/mysql restarted
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-dbf8d479f-hp8dr     1/1     Running   0          2m47s
+pod/frontend-7b8f57f58f-wd7h7   1/1     Running   0          2m26s
+pod/mysql-6759b59d86-wfdfn      1/1     Running   0          7s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.43.182.18    <none>        8080/TCP       2m47s
+service/frontend   NodePort    10.43.226.223   <none>        80:30080/TCP   2m26s
+service/mysql      ClusterIP   10.43.51.127    <none>        3306/TCP       5m58s
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-e88c5fd8-17fe-4274-9655-e472d1aa8597   1Gi        RWO            local-path     <unset>                 5m58s
+FOOD-50b0bcea-94c5-4731-9edb-a9f05728f96c	[{"id": 1, "name": "Margherita Pizza", "price": 249}]	2026-12-18 08:54:33
+{"status":"ok"}

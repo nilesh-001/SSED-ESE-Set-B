@@ -1,0 +1,2 @@
+#14 49.34 [INFO] BUILD SUCCESS
+#16 naming to docker.io/setb/backend:1.0 0.0s done

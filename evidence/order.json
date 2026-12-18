@@ -1,0 +1,32 @@
+{
+  "url": "http://127.0.0.1:18081",
+  "menu": [
+    {
+      "price": 249,
+      "name": "Margherita Pizza",
+      "id": 1
+    },
+    {
+      "price": 129,
+      "name": "Veg Burger",
+      "id": 2
+    },
+    {
+      "price": 199,
+      "name": "Pasta Alfredo",
+      "id": 3
+    }
+  ],
+  "status": 200,
+  "order": {
+    "message": "Demo order received",
+    "items": [
+      {
+        "price": 249,
+        "name": "Margherita Pizza",
+        "id": 1
+      }
+    ],
+    "orderId": "FOOD-785a32b0-e179-4e1f-85e3-96129f503ef9"
+  }
+}
